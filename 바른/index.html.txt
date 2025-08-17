@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bareun Credit | 신뢰할 수 있는 금융 파트너</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', sans-serif; }
+    .chatbot-window {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 320px;
+      height: 420px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .chatbot-header {
+      background: #111827;
+      color: #fff;
+      padding: 12px;
+      font-weight: bold;
+    }
+    .chatbot-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid #e5e7eb;
+    }
+    .chatbot-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+    .chatbot-input button {
+      background: #111827;
+      color: #fff;
+      padding: 0 16px;
+      border: none;
+    }
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 26px;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="./images/logo.jpg" alt="Bareun Credit 로고" class="h-10">
+        <span class="text-xl font-bold">Bareun Credit</span>
+      </div>
+      <nav class="hidden md:flex space-x-6 text-gray-700">
+        <a href="#services" class="hover:text-black">서비스</a>
+        <a href="#process" class="hover:text-black">절차</a>
+        <a href="#contact" class="hover:text-black">문의하기</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-gray-900 text-white">
+    <img src="./images/기본랜딩1.jpg" alt="메인 랜딩" class="absolute inset-0 w-full h-full object-cover opacity-40">
+    <div class="relative max-w-4xl mx-auto px-6 py-32 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold">신뢰할 수 있는 금융 파트너,<br>Bareun Credit</h1>
+      <p class="mt-4 text-lg">간편한 조회와 빠른 절차, 고객 중심의 맞춤 금융 솔루션을 제공합니다.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#contact" class="px-6 py-3 bg-white text-gray-900 font-semibold rounded-xl shadow hover:bg-gray-100">간편 조회</a>
+        <a href="#contact" class="px-6 py-3 bg-gray-700 text-white font-semibold rounded-xl shadow hover:bg-gray-600">상담 신청</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="text-3xl font-bold text-center">우리의 서비스</h2>
+    <p class="mt-2 text-gray-600 text-center">고객 맞춤형 금융 솔루션을 제공합니다.</p>
+    <div class="mt-12 grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl shadow p-6">
+        <img src="./images/기본랜딩2.jpg" alt="대출 서비스" class="rounded-xl mb-4">
+        <h3 class="text-xl font-semibold">개인 맞춤 대출</h3>
+        <p class="mt-2 text-gray-600">직장인·프리랜서·사업자 모두에게 적합한 유연한 조건의 금융 상품.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-6">
+        <img src="./images/기본랜딩3.jpg" alt="빠른 심사" class="rounded-xl mb-4">
+        <h3 class="text-xl font-semibold">빠른 심사·승인</h3>
+        <p class="mt-2 text-gray-600">간편 본인인증만으로 한도와 금리를 신속히 확인.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-6">
+        <div class="rounded-xl h-40 bg-gray-100 flex items-center justify-center text-gray-400">이미지 자리</div>
+        <h3 class="text-xl font-semibold mt-4">안심 보안 관리</h3>
+        <p class="mt-2 text-gray-600">개인정보 보호 및 안전한 금융 환경을 위한 보안 체계 운영.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center">이용 절차</h2>
+      <div class="mt-12 grid md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <div class="text-2xl font-bold">01</div>
+          <p class="mt-2">본인인증</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <div class="text-2xl font-bold">02</div>
+          <p class="mt-2">한도·금리 조회</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <div class="text-2xl font-bold">03</div>
+          <p class="mt-2">상담 및 약정</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <div class="text-2xl font-bold">04</div>
+          <p class="mt-2">입금 완료</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-4xl mx-auto px-6 py-20">
+    <h2 class="text-3xl font-bold text-center">상담 신청하기</h2>
+    <p class="mt-2 text-gray-600 text-center">빠른 상담을 위해 정보를 남겨주세요.</p>
+    <form action="https://formspree.io/f/your-form-id" method="POST" class="mt-8 bg-white p-8 rounded-2xl shadow space-y-6">
+      <div>
+        <label class="block text-sm font-semibold">이름</label>
+        <input type="text" name="name" required class="w-full mt-2 p-3 border rounded-xl">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold">이메일</label>
+        <input type="email" name="email" required class="w-full mt-2 p-3 border rounded-xl">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold">문의 내용</label>
+        <textarea name="message" rows="4" class="w-full mt-2 p-3 border rounded-xl"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-gray-900 text-white py-3 rounded-xl hover:bg-gray-800">상담 신청</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-sm">
+      <div class="font-bold text-white">Bareun Credit</div>
+      <p class="mt-2">고객 중심 금융 서비스 제공을 위해 최선을 다합니다.</p>
+      <div class="mt-4 flex gap-4">
+        <a href="#" class="underline">개인정보처리방침</a>
+        <a href="#" class="underline">이용약관</a>
+      </div>
+      <p class="mt-4">© 2025 Bareun Credit. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Chatbot -->
+  <div id="chatbot" class="chatbot-window flex">
+    <div class="chatbot-header">Bareun Chat</div>
+    <div class="chatbot-messages" id="chat-messages">
+      <div><b>Bot:</b> 안녕하세요! Bareun Credit입니다. 무엇을 도와드릴까요?</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chat-input" placeholder="메시지를 입력하세요...">
+      <button onclick="sendMessage()">전송</button>
+    </div>
+  </div>
+  <div class="chatbot-toggle" onclick="toggleChat()">💬</div>
+
+  <script>
+    const chatbot = document.getElementById('chatbot');
+    const messages = document.getElementById('chat-messages');
+    const input = document.getElementById('chat-input');
+
+    function toggleChat(){
+      chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function sendMessage(){
+      const text = input.value.trim();
+      if(!text) return;
+      const userMsg = document.createElement('div');
+      userMsg.innerHTML = `<b>You:</b> ${text}`;
+      messages.appendChild(userMsg);
+
+      // 간단한 CTA 응답
+      const botMsg = document.createElement('div');
+      if(text.includes("대출") || text.includes("신청")){
+        botMsg.innerHTML = `<b>Bot:</b> 상담을 원하신다면 <a href="#contact" class="underline text-blue-600">여기</a>를 눌러주세요.`;
+      } else {
+        botMsg.innerHTML = `<b>Bot:</b> 더 궁금하신 사항은 상담 신청을 통해 빠르게 안내드리겠습니다.`;
+      }
+      messages.appendChild(botMsg);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
